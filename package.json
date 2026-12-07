@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "license": "MIT",
   "packageManager": "pnpm@8.15.9",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "commit": "git-cz",
     "contributors:init": "all-contributors init",

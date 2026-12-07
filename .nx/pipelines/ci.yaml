@@ -20,33 +20,6 @@ env:
 # Reinstall explicitly after mise to retain the original frozen-lockfile command.
 # GitHub concurrency/cancellation cannot be expressed in this workflow format.
 jobs:
-    nx-verify-node20:
-        runs-on: linux-medium-js
-        timeout-minutes: 60
-        env:
-            NX_CI_EXECUTION_ENV: 'node 20'
-            MISE_NODE_VERSION: '20'
-            NODE_VERSION: '20'
-            GIT_CHECKOUT_DEPTH: '0'
-            GIT_FILTER: 'tree:0'
-        steps:
-            - name: Install Node 20 and pnpm from mise
-              uses: 'nrwl/nx-cloud-workflows/v6/workflow-steps/install-mise/main.yaml'
-              with:
-                  # Match agents.yaml; the template default has a broken Node keyring.
-                  mise-version: 'v2026.7.7'
-            - name: Install workspace dependencies
-              run: pnpm install --frozen-lockfile
-            - name: Start three Node 20 Nx Agents
-              run: >-
-                  pnpm nx start-ci-run
-                  --distribute-on="3 linux-medium-node20"
-                  --stop-agents-after=lint,typecheck,package,test
-            - name: Check TypeScript project references
-              run: pnpm nx record -- nx sync:check
-            - name: Lint, typecheck, package, and test all projects
-              run: pnpm nx run-many -t lint,typecheck,package,test
-
     nx-verify-node22:
         runs-on: linux-medium-js
         timeout-minutes: 60
@@ -60,6 +33,7 @@ jobs:
             - name: Install Node 22 and pnpm from mise
               uses: 'nrwl/nx-cloud-workflows/v6/workflow-steps/install-mise/main.yaml'
               with:
+                  # Match agents.yaml; the template default has a broken Node keyring.
                   mise-version: 'v2026.7.7'
             - name: Install workspace dependencies
               run: pnpm install --frozen-lockfile
@@ -67,6 +41,32 @@ jobs:
               run: >-
                   pnpm nx start-ci-run
                   --distribute-on="3 linux-medium-node22"
+                  --stop-agents-after=lint,typecheck,package,test
+            - name: Check TypeScript project references
+              run: pnpm nx record -- nx sync:check
+            - name: Lint, typecheck, package, and test all projects
+              run: pnpm nx run-many -t lint,typecheck,package,test
+
+    nx-verify-node24:
+        runs-on: linux-medium-js
+        timeout-minutes: 60
+        env:
+            NX_CI_EXECUTION_ENV: 'node 24'
+            MISE_NODE_VERSION: '24'
+            NODE_VERSION: '24'
+            GIT_CHECKOUT_DEPTH: '0'
+            GIT_FILTER: 'tree:0'
+        steps:
+            - name: Install Node 24 and pnpm from mise
+              uses: 'nrwl/nx-cloud-workflows/v6/workflow-steps/install-mise/main.yaml'
+              with:
+                  mise-version: 'v2026.7.7'
+            - name: Install workspace dependencies
+              run: pnpm install --frozen-lockfile
+            - name: Start three Node 24 Nx Agents
+              run: >-
+                  pnpm nx start-ci-run
+                  --distribute-on="3 linux-medium-node24"
                   --stop-agents-after=lint,typecheck,package,test
             - name: Check TypeScript project references
               run: pnpm nx record -- nx sync:check

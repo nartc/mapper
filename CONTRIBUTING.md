@@ -2,7 +2,7 @@
 
 -   Fork this repo and clone the fork on your local environment
 -   [Install and activate **mise**](https://mise.jdx.dev/getting-started.html)
--   Run `mise install` to install the repository's Node.js and pnpm versions
+-   Run `mise install` to install the repository's Node.js 22 and pnpm versions
 -   Run `pnpm install` to install all dependencies
 -   Start working on changes
 

@@ -1,3 +1,45 @@
+# 10.0.0 (2026-12-07)
+
+### 🚀 Features
+
+- **nestjs:** support nestjs 12 ([#653](https://github.com/nartc/mapper/pull/653), [#646](https://github.com/nartc/mapper/issues/646))
+- **nx-cloud:** set up nx cloud workspace ([#649](https://github.com/nartc/mapper/pull/649))
+- **nx-cloud:** set up nx cloud workspace ([#652](https://github.com/nartc/mapper/pull/652))
+- ⚠️  **toolchain:** require node 22 across mapper ([#654](https://github.com/nartc/mapper/pull/654))
+
+### 🩹 Fixes
+
+- **ci:** pin mise for nx agents to v2026.7.7 ([5f4d0984](https://github.com/nartc/mapper/commit/5f4d0984))
+- **ci:** preserve github checks in nx cloud workflow ([#650](https://github.com/nartc/mapper/pull/650))
+- **release:** update dist peer ranges ([97d6e350](https://github.com/nartc/mapper/commit/97d6e350))
+- **release:** publish verified package tarballs ([#656](https://github.com/nartc/mapper/pull/656))
+
+### ⚠️  Breaking Changes
+
+- **toolchain:** require node 22 across mapper  ([#654](https://github.com/nartc/mapper/pull/654))
+  mapper packages now require node.js 22 or later."
+  M	.github/workflows/ci.yml
+  M	.nx/pipelines/ci.yaml
+  M	.nx/workflows/agents.yaml
+  M	CONTRIBUTING.md
+  M	package.json
+  M	packages/classes/package.json
+  M	packages/core/package.json
+  M	packages/docs/docs/getting-started/installation.mdx
+  M	packages/docs/docs/getting-started/migrate-v9.mdx
+  M	packages/docs/docs/index.mdx
+  M	packages/mikro/package.json
+  M	packages/nestjs/package.json
+  M	packages/pojos/package.json
+  M	packages/sequelize/package.json
+  M	tools/scripts/check-packages.mjs
+
+### ❤️ Thank You
+
+- Chau @nartc
+- Chau Tran @nartc
+- Sebastian Kempken
+
 ## 9.0.2 (2026-07-16)
 
 ### 🩹 Fixes

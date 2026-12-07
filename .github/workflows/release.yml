@@ -29,6 +29,9 @@ jobs:
     release:
         name: Build and release Mapper packages
         runs-on: ubuntu-latest
+        defaults:
+            run:
+                shell: bash
         env:
             RELEASE_VERSION: ${{ inputs.version }}
             NPM_DIST_TAG: ${{ inputs.dist-tag }}
@@ -64,7 +67,13 @@ jobs:
             - name: Check and pack the versioned packages
               run: |
                   pnpm run check:packages
-                  node tools/scripts/pack-release.mjs "$RELEASE_VERSION" "$RUNNER_TEMP/mapper-release"
+                  destination="$RUNNER_TEMP/mapper-release"
+                  mkdir -p "$destination"
+                  for package in core classes pojos nestjs mikro sequelize; do
+                    (cd "dist/packages/$package" && npm pack --ignore-scripts --pack-destination "$destination")
+                    tar -xOf "$destination/automapper-$package-$RELEASE_VERSION.tgz" package/package.json |
+                      node tools/scripts/pack-release.mjs "$package" "$RELEASE_VERSION"
+                  done
             - name: Preview the release notes
               run: pnpm exec nx release changelog "$RELEASE_VERSION" --dry-run
             - name: Check the release ref
@@ -86,8 +95,31 @@ jobs:
                   trap 'rm -f "$npmrc"' EXIT
                   printf '%s\n' 'registry=https://registry.npmjs.org/' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$npmrc"
                   export NPM_CONFIG_USERCONFIG="$npmrc"
+                  pending=()
                   for package in core classes pojos nestjs mikro sequelize; do
-                    npm publish "$RUNNER_TEMP/mapper-release/automapper-$package-$RELEASE_VERSION.tgz" --tag "$NPM_DIST_TAG" --access public --provenance
+                    name="@automapper/$package"
+                    tarball="$RUNNER_TEMP/mapper-release/automapper-$package-$RELEASE_VERSION.tgz"
+                    # A retry may find packages from a partial publish. Require byte-identical tarballs.
+                    if metadata=$(npm view "$name@$RELEASE_VERSION" dist.integrity --json); then
+                      expected="sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
+                      if [[ "$(jq -er 'strings' <<< "$metadata")" != "$expected" ]]; then
+                        echo "$name@$RELEASE_VERSION already exists with a different tarball; stopping." >&2
+                        exit 1
+                      fi
+                      if [[ "$(npm view "$name@$NPM_DIST_TAG" version)" != "$RELEASE_VERSION" ]]; then
+                        echo "$name@$RELEASE_VERSION already exists but is not tagged $NPM_DIST_TAG; stopping." >&2
+                        exit 1
+                      fi
+                      echo "$name@$RELEASE_VERSION already published and verified."
+                    elif jq -e '.error.code == "E404"' <<< "$metadata" >/dev/null; then
+                      pending+=("$tarball")
+                    else
+                      echo "Could not verify $name@$RELEASE_VERSION on npm; stopping." >&2
+                      exit 1
+                    fi
+                  done
+                  for tarball in "${pending[@]}"; do
+                    npm publish "$tarball" --tag "$NPM_DIST_TAG" --access public --provenance
                   done
               env:
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -20,7 +20,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                node: ['20', '22']
+                node: ['22', '24']
         env:
             NX_CI_EXECUTION_ENV: 'node ${{ matrix.node }}'
             MISE_NODE_VERSION: ${{ matrix.node }}

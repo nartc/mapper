@@ -2,12 +2,13 @@
 // @arethetypeswrong/cli (types resolution across node10/node16-cjs/esm/bundler).
 // Run after `pnpm run package`. Exits non-zero on any problem.
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const PKGS = ['core', 'classes', 'pojos', 'nestjs', 'mikro', 'sequelize'];
+const nodeRange = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8')).engines.node;
 
 let failed = false;
 for (const p of PKGS) {
@@ -18,6 +19,11 @@ for (const p of PKGS) {
         continue;
     }
     console.log(`\n──────── @automapper/${p} ────────`);
+    const manifest = JSON.parse(readFileSync(resolve(dir, 'package.json'), 'utf8'));
+    if (manifest.engines?.node !== nodeRange) {
+        console.error(`✗ ${p}: expected engines.node ${nodeRange}, found ${manifest.engines?.node ?? '(missing)'}`);
+        failed = true;
+    }
     try {
         execFileSync('npx', ['-y', 'publint@latest', dir], { cwd: ROOT, stdio: 'inherit' });
     } catch {

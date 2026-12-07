@@ -9,7 +9,7 @@ AutoMapper 9 modernizes the runtime and makes asynchronous mapping real. Most ma
 
 ## Upgrade checklist
 
-1. Upgrade the application to Node.js 20 or later.
+1. Check the [installation requirements](/getting-started/installation) for the Node.js version required by the release you’re installing.
 2. Ensure the application can consume ESM-only packages.
 3. Upgrade all `@automapper/*` packages together.
 4. For NestJS, use version 10 or 11.
@@ -19,7 +19,7 @@ AutoMapper 9 modernizes the runtime and makes asynchronous mapping real. Most ma
 
 ## Node.js and modules
 
-Every published package now declares Node.js `>=20.0.0` and uses explicit ESM exports. CommonJS-only consumers must migrate their runtime or add an ESM-compatible build boundary.
+AutoMapper 9.0 initially supported Node.js 20 and introduced explicit ESM exports. Check the [installation requirements](/getting-started/installation) for the current Node.js minimum. CommonJS-only consumers must migrate their runtime or add an ESM-compatible build boundary.
 
 ```json title="package.json"
 {
@@ -139,7 +139,7 @@ Class metadata can now use abstract classes and classes with non-public construc
 
 | Integration        | v9 support            |
 | ------------------ | --------------------- |
-| Node.js            | 20 and later          |
+| Node.js            | See [installation requirements](/getting-started/installation) |
 | NestJS             | 10 or 11              |
 | MikroORM           | 6                     |
 | Sequelize          | 6                     |

@@ -3,58 +3,131 @@ name: Release
 on:
     workflow_dispatch:
         inputs:
-            first-release:
-                description: 'First release using the {projectName}@{version} tag scheme (no prior tags to diff against)'
-                type: boolean
-                default: false
+            version:
+                description: 'Exact package version (for example 10.0.0 or 10.0.0-alpha.1)'
+                type: string
+                required: true
+            dist-tag:
+                description: 'npm distribution tag'
+                type: choice
+                options: [alpha, latest]
+                default: alpha
             dry-run:
-                description: 'Compute versions/changelogs without writing, tagging, or publishing'
+                description: 'Build and verify tarballs without writing to npm or GitHub'
                 type: boolean
-                default: false
+                default: true
 
 concurrency:
     group: release
     cancel-in-progress: false
 
 permissions:
-    contents: write # push version-bump commit + tags, create GitHub releases
-    id-token: write # npm provenance / OIDC trusted publishing
+    contents: write # push changelog commit and tag, and create the GitHub release
+    id-token: write # npm provenance
 
 jobs:
     release:
-        name: nx release (alpha)
+        name: Build and release Mapper packages
         runs-on: ubuntu-latest
+        defaults:
+            run:
+                shell: bash
+        env:
+            RELEASE_VERSION: ${{ inputs.version }}
+            NPM_DIST_TAG: ${{ inputs.dist-tag }}
+            DRY_RUN: ${{ inputs.dry-run }}
+            NX_DAEMON: 'false'
+            NX_NO_CLOUD: 'true'
+            NX_SKIP_NX_CACHE: 'true'
         steps:
             - uses: actions/checkout@v4
               with:
-                  fetch-depth: 0 # full history is required for conventional-commit version analysis
+                  fetch-depth: 0
+            - name: Check release inputs
+              run: |
+                  if [[ "$NPM_DIST_TAG" == latest && "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                    :
+                  elif [[ "$NPM_DIST_TAG" == alpha && "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]; then
+                    :
+                  else
+                    echo 'Use an exact stable version with latest, or an alpha version with alpha.' >&2
+                    exit 1
+                  fi
+                  if [[ "$DRY_RUN" != true && "$GITHUB_REF" != refs/heads/main ]]; then
+                    echo 'Publishing is only allowed from main.' >&2
+                    exit 1
+                  fi
             - uses: jdx/mise-action@v4
-            - name: Configure npm registry
-              run: >-
-                  printf '%s\n'
-                  'registry=https://registry.npmjs.org/'
-                  '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}'
-                  >> ~/.npmrc
             - run: pnpm install --frozen-lockfile
-            # 1. bump versions, write changelogs, tag, create GitHub releases — but do not publish yet
-            - name: Version + changelog + tag
+            # Nx runs the package build first, then writes the real versions to dist.
+            - name: Build and version packages
               run: >-
-                  pnpm exec nx release
-                  ${{ inputs.first-release && '--first-release' || '' }}
-                  ${{ inputs.dry-run && '--dry-run' || '' }}
-                  --skip-publish --yes
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-            # 2. build the dist artifacts with the freshly-bumped versions
-            - name: Build packages
+                  pnpm exec nx release version "$RELEASE_VERSION"
+                  --git-commit=false --git-tag=false --git-push=false --stage-changes=false
+            - name: Check and pack the versioned packages
+              run: |
+                  pnpm run check:packages
+                  destination="$RUNNER_TEMP/mapper-release"
+                  mkdir -p "$destination"
+                  for package in core classes pojos nestjs mikro sequelize; do
+                    (cd "dist/packages/$package" && npm pack --ignore-scripts --pack-destination "$destination")
+                    tar -xOf "$destination/automapper-$package-$RELEASE_VERSION.tgz" package/package.json |
+                      node tools/scripts/pack-release.mjs "$package" "$RELEASE_VERSION"
+                  done
+            - name: Preview the release notes
+              run: pnpm exec nx release changelog "$RELEASE_VERSION" --dry-run
+            - name: Check the release ref
               if: ${{ !inputs.dry-run }}
-              run: pnpm run package
-
-            # 3. publish the built dist to npm under the alpha dist-tag with provenance
-            - name: Publish (alpha, provenance)
+              run: |
+                  git fetch origin main --tags
+                  if [[ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]]; then
+                    echo 'Main moved since this run started. Start a new release run.' >&2
+                    exit 1
+                  fi
+                  if git show-ref --verify --quiet "refs/tags/v$RELEASE_VERSION"; then
+                    echo "Git tag v$RELEASE_VERSION already exists." >&2
+                    exit 1
+                  fi
+            - name: Publish the checked tarballs
               if: ${{ !inputs.dry-run }}
-              run: pnpm exec nx release publish --tag=alpha
+              run: |
+                  npmrc=$(mktemp)
+                  trap 'rm -f "$npmrc"' EXIT
+                  printf '%s\n' 'registry=https://registry.npmjs.org/' '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}' > "$npmrc"
+                  export NPM_CONFIG_USERCONFIG="$npmrc"
+                  pending=()
+                  for package in core classes pojos nestjs mikro sequelize; do
+                    name="@automapper/$package"
+                    tarball="$RUNNER_TEMP/mapper-release/automapper-$package-$RELEASE_VERSION.tgz"
+                    # A retry may find packages from a partial publish. Require byte-identical tarballs.
+                    if metadata=$(npm view "$name@$RELEASE_VERSION" dist.integrity --json); then
+                      expected="sha512-$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)"
+                      if [[ "$(jq -er 'strings' <<< "$metadata")" != "$expected" ]]; then
+                        echo "$name@$RELEASE_VERSION already exists with a different tarball; stopping." >&2
+                        exit 1
+                      fi
+                      if [[ "$(npm view "$name@$NPM_DIST_TAG" version)" != "$RELEASE_VERSION" ]]; then
+                        echo "$name@$RELEASE_VERSION already exists but is not tagged $NPM_DIST_TAG; stopping." >&2
+                        exit 1
+                      fi
+                      echo "$name@$RELEASE_VERSION already published and verified."
+                    elif jq -e '.error.code == "E404"' <<< "$metadata" >/dev/null; then
+                      pending+=("$tarball")
+                    else
+                      echo "Could not verify $name@$RELEASE_VERSION on npm; stopping." >&2
+                      exit 1
+                    fi
+                  done
+                  for tarball in "${pending[@]}"; do
+                    npm publish "$tarball" --tag "$NPM_DIST_TAG" --access public --provenance
+                  done
               env:
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-                  NPM_CONFIG_PROVENANCE: true
+            - name: Record the release in GitHub
+              if: ${{ !inputs.dry-run }}
+              run: |
+                  git config user.name 'github-actions[bot]'
+                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+                  pnpm exec nx release changelog "$RELEASE_VERSION" --git-commit --git-tag --git-push
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

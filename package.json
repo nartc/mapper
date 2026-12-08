@@ -17,7 +17,7 @@
     "typecheck": "nx run-many --target=typecheck --parallel",
     "sync:check": "nx sync:check",
     "package": "nx run-many --target=package",
-    "check:packages": "node tools/scripts/check-packages.mjs",
+    "check:packages": "bash tools/scripts/check-packages.sh",
     "publish": "nx run-many --target=publish --all --parallel"
   },
   "private": true,
@@ -26,6 +26,7 @@
     "tslib": "~2.5.0"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
     "@mikro-orm/core": "^6.0.0",
     "@nestjs/common": "12.6.0",
     "@nestjs/core": "12.6.0",
@@ -57,6 +58,7 @@
     "fs-extra": "^11.1.0",
     "nx": "24.0.0",
     "prettier": "2.8.4",
+    "publint": "0.3.25",
     "reflect-metadata": "~0.2.2",
     "release-it": "15.8.0",
     "rxjs": "~7.8.0",

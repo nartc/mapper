@@ -40,7 +40,7 @@ jobs:
             NX_NO_CLOUD: 'true'
             NX_SKIP_NX_CACHE: 'true'
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
               with:
                   fetch-depth: 0
             - name: Check release inputs
@@ -57,8 +57,8 @@ jobs:
                     echo 'Publishing is only allowed from main.' >&2
                     exit 1
                   fi
-            - uses: jdx/mise-action@v4
-            - run: pnpm install --frozen-lockfile
+            - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+            - run: pnpm install --frozen-lockfile --ignore-scripts
             # Nx runs the package build first, then writes the real versions to dist.
             - name: Build and version packages
               run: >-

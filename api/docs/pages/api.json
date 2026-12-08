@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/api.json",
+  "lastModified": "2026-08-07T20:01:11-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/api.md",
+  "route": "/api",
+  "title": "API",
+  "url": "https://automapperts.netlify.app/api",
+  "description": "Generated reference documentation for every public AutoMapper TypeScript package.",
+  "markdown": "---\ntitle: API\ndescription: Generated reference documentation for every public AutoMapper TypeScript package.\n---\n\nThe API reference is generated from the current TypeScript source before each documentation build.\n\n**[Core](/api/core)**\n\nMapper creation, mapping configuration, member functions, conventions, and errors.\n\n**[Classes](/api/classes)**\n\nDecorator metadata and the classes mapping strategy.\n\n**[POJOs](/api/pojos)**\n\nMetadata helpers and the POJO mapping strategy.\n\n**[MikroORM](/api/mikro)**\n\nThe MikroORM-aware classes strategy.\n\n**[Sequelize](/api/sequelize)**\n\nThe Sequelize-aware classes strategy.\n\n**[NestJS](/api/nestjs)**\n\nModule setup, dependency injection, profiles, interceptors, and pipes.\n\n:::note\nThe examples and guides explain how these APIs fit together. Use this section when you need exact signatures and exported types.\n:::\n"
+}

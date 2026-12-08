@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/map-from.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/map-from.md",
+  "route": "/mapping-configuration/for-member/map-from",
+  "title": "mapFrom",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/map-from",
+  "description": "Select, compute, or asynchronously resolve a destination member from the source object.",
+  "markdown": "---\ntitle: mapFrom\ndescription: Select, compute, or asynchronously resolve a destination member from the source object.\n---\n\n## Selector\n\n```ts\nforMember(\n  (destination) => destination.fullName,\n  mapFrom((source) => `${source.firstName} ${source.lastName}`),\n);\n```\n\n## Reusable resolver\n\nA resolver receives the source and current destination and may return a value or promise:\n\n```ts\nconst taxResolver: Resolver<Item, ItemDto, number> = {\n  resolve(source) {\n    return source.type === 'A' ? source.price * 0.5 : source.price * 0.9;\n  },\n};\n\nforMember((destination) => destination.tax, mapFrom(taxResolver));\n```\n\n## Async resolver\n\n```ts\nforMember(\n  (destination) => destination.ownerName,\n  mapFrom(async (source) => loadOwnerName(source.ownerId)),\n);\n\nconst dto = await mapper.mapAsync(item, Item, ItemDto);\n```\n\nSynchronous `map()` and `mapArray()` reject promise-returning members. Use their async variants.\n"
+}

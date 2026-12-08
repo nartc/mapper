@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/strategies/mikro.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/strategies/mikro.md",
+  "route": "/strategies/mikro",
+  "title": "MikroORM strategy",
+  "url": "https://automapperts.netlify.app/strategies/mikro",
+  "description": "Map MikroORM 6 entities with entity, reference, and collection serialization built into the classes strategy.",
+  "markdown": "---\ntitle: MikroORM strategy\ndescription: Map MikroORM 6 entities with entity, reference, and collection serialization built into the classes strategy.\nsidebar:\n  label: \"@automapper/mikro\"\n---\n\n`@automapper/mikro` extends the classes strategy for MikroORM 6.\n\n**npm**\n\n```shell\nnpm install @automapper/core @automapper/classes @automapper/mikro reflect-metadata\n```\n\n**pnpm**\n\n```shell\npnpm add @automapper/core @automapper/classes @automapper/mikro reflect-metadata\n```\n\n**Bun**\n\n```shell\nbun add @automapper/core @automapper/classes @automapper/mikro reflect-metadata\n```\n\n```ts\nconst mapper = createMapper({\n  strategyInitializer: mikro(),\n});\n```\n\nUse `@AutoMap()` metadata and register mappings exactly as with `classes()`. The default `preMap` recursively serializes MikroORM entities, references, and collections before member mapping begins.\n\nOverride strategy behavior when your entity lifecycle needs it:\n\n```ts\nconst mapper = createMapper({\n  strategyInitializer: mikro({\n    preMap: (source, mapping) => customSerialize(source, mapping),\n    destinationConstructor: (_, destinationIdentifier) =>\n      entityManager.create(destinationIdentifier, {}),\n  }),\n});\n```\n\nSupplying `preMap` replaces MikroORM's default serialization hook, so the custom implementation is responsible for producing a mappable source shape.\n"
+}

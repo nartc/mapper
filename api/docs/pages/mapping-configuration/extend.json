@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/extend.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/extend.md",
+  "route": "/mapping-configuration/extend",
+  "title": "extend",
+  "url": "https://automapperts.netlify.app/mapping-configuration/extend",
+  "description": "Reuse destination-member configuration from an existing mapping.",
+  "markdown": "---\ntitle: extend\ndescription: Reuse destination-member configuration from an existing mapping.\n---\n\nCreate the base mapping first, then extend it by mapping value or model identifiers:\n\n```ts\nconst baseMapping = createMap(mapper, BaseEntity, BaseDto);\n\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  extend(baseMapping),\n  forMember(\n    (destination) => destination.name,\n    mapFrom((source) => source.displayName),\n  ),\n);\n\n// Equivalent lookup form:\ncreateMap(mapper, Admin, AdminDto, extend(BaseEntity, BaseDto));\n```\n\nExplicit member configuration on the new mapping is not overwritten by inherited configuration. Use `extend()` for structurally related models, not as a substitute for unrelated shared business logic.\n"
+}

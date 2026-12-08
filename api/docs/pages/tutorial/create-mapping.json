@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/tutorial/create-mapping.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/tutorial/create-mapping.md",
+  "route": "/tutorial/create-mapping",
+  "title": "Create mappings",
+  "url": "https://automapperts.netlify.app/tutorial/create-mapping",
+  "description": "Register nested and top-level mappings, then map a source object to its destination type.",
+  "markdown": "---\ntitle: Create mappings\ndescription: Register nested and top-level mappings, then map a source object to its destination type.\n---\n\nCreate mappings once during application startup. Register a nested mapping before a mapping that depends on it.\n\n```ts title=\"src/mappings/register.ts\"\nimport { createMap } from '@automapper/core';\nimport { mapper } from './mapper';\nimport { Bio, User } from '../models/user';\nimport { BioDto, UserDto } from '../models/user.dto';\n\ncreateMap(mapper, Bio, BioDto);\ncreateMap(mapper, User, UserDto);\n```\n\n`createMap(mapper, Source, Destination)` registers and returns a unidirectional mapping. Register the reverse direction separately if you need it.\n\n## Execute the mapping\n\n```ts\nconst dto = mapper.map(user, User, UserDto);\n```\n\nMatching metadata maps automatically:\n\n- `firstName`, `lastName`, and `username` copy by name;\n- `password` is not part of destination metadata;\n- `bio` uses the registered `Bio` to `BioDto` mapping.\n\nThree differences remain:\n\n- `fullName` is computed;\n- `birthday` changes from `Date` to `string`;\n- `jobTitle` and `jobSalary` flatten values from `job`.\n\nThe next page configures those differences.\n"
+}

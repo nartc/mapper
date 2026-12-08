@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/fundamentals/mutation.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/fundamentals/mutation.md",
+  "route": "/fundamentals/mutation",
+  "title": "Mutation",
+  "url": "https://automapperts.netlify.app/fundamentals/mutation",
+  "description": "Apply a registered mapping to an existing destination object or array.",
+  "markdown": "---\ntitle: Mutation\ndescription: Apply a registered mapping to an existing destination object or array.\n---\n\nMapping creates a destination object; mutation applies the same mapping instructions to an object you provide.\n\n```ts\nconst dto = mapper.map(user, User, UserDto);\n\nconst existingDto = new UserDto();\nmapper.mutate(user, existingDto, User, UserDto);\n```\n\nMutation methods return `void` because the supplied destination is updated in place:\n\n| Create destination | Mutate destination |\n| --- | --- |\n| `map()` | `mutate()` |\n| `mapAsync()` | `mutateAsync()` |\n| `mapArray()` | `mutateArray()` |\n| `mapArrayAsync()` | `mutateArrayAsync()` |\n\nUse the async variants when member resolvers or mapping callbacks return promises.\n\n```ts\nawait mapper.mutateAsync(user, existingDto, User, UserDto);\nawait mapper.mutateArrayAsync(users, existingDtos, User, UserDto);\n```\n"
+}

@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/convert-using.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/convert-using.md",
+  "route": "/mapping-configuration/for-member/convert-using",
+  "title": "convertUsing",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/convert-using",
+  "description": "Convert one selected source value with a reusable converter.",
+  "markdown": "---\ntitle: convertUsing\ndescription: Convert one selected source value with a reusable converter.\n---\n\nA converter packages synchronous conversion logic:\n\n```ts\nconst dateToString: Converter<Date, string> = {\n  convert(source) {\n    return source.toISOString();\n  },\n};\n\nforMember(\n  (destination) => destination.birthday,\n  convertUsing(dateToString, (source) => source.birthday),\n);\n```\n\nUse a [type converter](/mapping-configuration/type-converters) when the same metadata conversion should apply to every matching property pair in a mapping. Use `convertUsing()` when one destination member needs it.\n"
+}

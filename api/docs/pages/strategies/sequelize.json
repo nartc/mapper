@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/strategies/sequelize.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/strategies/sequelize.md",
+  "route": "/strategies/sequelize",
+  "title": "Sequelize strategy",
+  "url": "https://automapperts.netlify.app/strategies/sequelize",
+  "description": "Map Sequelize 6 models with model serialization and construction built into the classes strategy.",
+  "markdown": "---\ntitle: Sequelize strategy\ndescription: Map Sequelize 6 models with model serialization and construction built into the classes strategy.\nsidebar:\n  label: \"@automapper/sequelize\"\n---\n\n`@automapper/sequelize` extends the classes strategy for Sequelize 6.\n\n**npm**\n\n```shell\nnpm install @automapper/core @automapper/classes @automapper/sequelize reflect-metadata\n```\n\n**pnpm**\n\n```shell\npnpm add @automapper/core @automapper/classes @automapper/sequelize reflect-metadata\n```\n\n**Bun**\n\n```shell\nbun add @automapper/core @automapper/classes @automapper/sequelize reflect-metadata\n```\n\n```ts\nconst mapper = createMapper({\n  strategyInitializer: sequelize(),\n});\n```\n\nThe default strategy behavior:\n\n- calls `Model#get()` when the source is a Sequelize model;\n- calls the destination model's static `build()` method when available;\n- falls back to normal class construction for non-Sequelize destinations.\n\nOverride either hook when needed:\n\n```ts\nconst mapper = createMapper({\n  strategyInitializer: sequelize({\n    preMap: (source) => customSerialize(source),\n    destinationConstructor: (_, destinationIdentifier) =>\n      customConstruct(destinationIdentifier),\n  }),\n});\n```\n"
+}

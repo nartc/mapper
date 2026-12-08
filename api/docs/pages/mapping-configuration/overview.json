@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/overview.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/overview.md",
+  "route": "/mapping-configuration/overview",
+  "title": "Mapping configuration",
+  "url": "https://automapperts.netlify.app/mapping-configuration/overview",
+  "description": "Customize only the destination members and lifecycle behavior that convention cannot map automatically.",
+  "markdown": "---\ntitle: Mapping configuration\ndescription: Customize only the destination members and lifecycle behavior that convention cannot map automatically.\nsidebar:\n  label: Overview\n---\n\nMatching metadata maps by convention. Nested values also map automatically when their source and destination mapping is registered.\n\n```ts\ncreateMap(mapper, Address, AddressDto);\ncreateMap(mapper, User, UserDto);\n```\n\nPass configuration functions after the destination identifier when a mapping differs from convention:\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  forMember(\n    (destination) => destination.fullName,\n    mapFrom((source) => `${source.firstName} ${source.lastName}`),\n  ),\n  namingConventions(new CamelCaseNamingConvention()),\n);\n```\n\n## Available configuration\n\n| Function | Purpose |\n| --- | --- |\n| `autoMap()` | Explicitly map a same-name property without decorator metadata |\n| `beforeMap()` / `afterMap()` | Run a callback around each object mapping |\n| `beforeMapArray()` / `afterMapArray()` | Run a callback around a whole array mapping |\n| `constructUsing()` | Construct the destination with a mapping-specific factory |\n| `extend()` | Reuse member configuration from another mapping |\n| `forMember()` | Configure one destination path |\n| `forSelf()` | Map matching destination members from a nested source object |\n| `namingConventions()` | Override naming conventions for this mapping |\n| `typeConverter()` | Convert every matching pair of source and destination metadata types |\n\n:::tip\nConvention should still do most of the work. A mapping dominated by custom configuration is often clearer as explicit transformation code.\n:::\n"
+}

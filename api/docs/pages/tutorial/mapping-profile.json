@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/tutorial/mapping-profile.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/tutorial/mapping-profile.md",
+  "route": "/tutorial/mapping-profile",
+  "title": "Group mappings with profiles",
+  "url": "https://automapperts.netlify.app/tutorial/mapping-profile",
+  "description": "Organize related mapping declarations and share configuration across them.",
+  "markdown": "---\ntitle: Group mappings with profiles\ndescription: Organize related mapping declarations and share configuration across them.\nsidebar:\n  label: Mapping profiles\n---\n\nA `MappingProfile` is a function that receives a mapper and registers a related set of mappings.\n\nFor the underlying concept and profile-level configuration, see [Mapping profiles](/fundamentals/mapping-profiles).\n\n```ts\nimport type { MappingProfile } from '@automapper/core';\n\nexport const bioProfile: MappingProfile = (mapper) => {\n  createMap(\n    mapper,\n    Bio,\n    BioDto,\n    typeConverter(Date, String, (date) => date.toDateString()),\n  );\n};\n\nexport const userProfile: MappingProfile = (mapper) => {\n  createMap(\n    mapper,\n    User,\n    UserDto,\n    forMember(\n      (destination) => destination.fullName,\n      mapFrom((source) => `${source.firstName} ${source.lastName}`),\n    ),\n  );\n};\n```\n\nRegister profiles during startup. Dependency order still matters when one mapping contains another.\n\n```ts\naddProfile(mapper, bioProfile);\naddProfile(mapper, userProfile);\n```\n\n## Share configuration\n\nAdditional `addProfile()` arguments apply to every `createMap()` called by that profile:\n\n```ts\nconst productProfile: MappingProfile = (mapper) => {\n  createMap(mapper, Product, ProductDto);\n  createMap(mapper, Product, ProductSummaryDto);\n};\n\naddProfile(\n  mapper,\n  productProfile,\n  namingConventions(new CamelCaseNamingConvention()),\n  extend(BaseEntity, BaseDto),\n);\n```\n\nNestJS applications usually express the same organization by extending `AutomapperProfile`; see the [NestJS integration](/nestjs).\n"
+}

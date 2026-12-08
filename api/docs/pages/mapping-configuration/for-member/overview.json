@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/overview.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/overview.md",
+  "route": "/mapping-configuration/for-member/overview",
+  "title": "forMember",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/overview",
+  "description": "Select a destination path and assign one member-mapping function, with an optional precondition.",
+  "markdown": "---\ntitle: forMember\ndescription: Select a destination path and assign one member-mapping function, with an optional precondition.\nsidebar:\n  label: Overview\n---\n\n`forMember()` targets one destination member and assigns its transformation:\n\nThe callbacks are contextually typed from the source and destination passed to `createMap()`.\n\n{/* prettier-ignore */}\n```ts twoslash\nimport type { Mapper } from \"@automapper/core\";\nimport { createMap, forMember, mapFrom } from \"@automapper/core\";\n\ndeclare const mapper: Mapper;\n\nclass User {\n  firstName!: string;\n  lastName!: string;\n}\n\nclass UserDto {\n  fullName!: string;\n}\n// ---cut---\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  forMember(\n    (destination) => destination.fullName,\n    //   ^?\n\n\n    mapFrom((source) => `${source.firstName} ${source.lastName}`),\n    //           ^?\n\n\n  ),\n);\n```\n\nThe destination selector is strongly typed. The second argument determines how AutoMapper produces that value.\n\n## Precondition\n\nAdd `preCondition()` before the member function to skip its work unless a source predicate succeeds. An optional default is assigned when the predicate fails.\n\n```ts\nforMember(\n  (destination) => destination.fullName,\n  preCondition((source) => source.visible, \"Hidden user\"),\n  mapFrom((source) => `${source.firstName} ${source.lastName}`),\n);\n```\n\nUse custom members for exceptions to convention. If almost every destination path needs one, an explicit transformation may be easier to understand.\n"
+}

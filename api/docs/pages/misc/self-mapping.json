@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/misc/self-mapping.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/misc/self-mapping.md",
+  "route": "/misc/self-mapping",
+  "title": "Self mapping",
+  "url": "https://automapperts.netlify.app/misc/self-mapping",
+  "description": "Register and execute a mapping whose source and destination share one model identifier.",
+  "markdown": "---\ntitle: Self mapping\ndescription: Register and execute a mapping whose source and destination share one model identifier.\n---\n\nSelf mappings are useful when nested values keep the same runtime type but still need cloning or member configuration.\n\n```ts\nclass Person {\n  @AutoMap()\n  name!: string;\n\n  @AutoMap()\n  nickname?: string;\n}\n\ncreateMap(\n  mapper,\n  Person,\n  forMember(\n    (destination) => destination.nickname,\n    mapFrom((source) => source.nickname ?? source.name),\n  ),\n);\n```\n\nThe short form above is equivalent to `createMap(mapper, Person, Person, ...)`.\n\nMap one object or array with the same shorthand:\n\n```ts\nconst clone = mapper.map(person, Person);\nconst clones = mapper.mapArray(people, Person);\n```\n\nIf a parent mapping contains `Person` on both source and destination metadata, the registered self mapping can be used for that nested value.\n"
+}

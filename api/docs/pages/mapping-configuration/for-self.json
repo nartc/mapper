@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-self.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-self.md",
+  "route": "/mapping-configuration/for-self",
+  "title": "forSelf",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-self",
+  "description": "Map unprefixed destination members from a selected nested source model.",
+  "markdown": "---\ntitle: forSelf\ndescription: Map unprefixed destination members from a selected nested source model.\n---\n\nAuto-flattening maps `item.name` to `itemName`. Use `forSelf()` when the destination intentionally omits that prefix:\n\n```ts\nclass CartItemDto {\n  @AutoMap()\n  name!: string;\n\n  @AutoMap()\n  price!: number;\n\n  @AutoMap()\n  quantity!: number;\n}\n\ncreateMap(\n  mapper,\n  CartItem,\n  CartItemDto,\n  forSelf(Item, (source) => source.item),\n);\n```\n\n`forSelf()` creates or reuses mapping information from the nested `Item` model to the destination, then selects the nested source value at runtime.\n\nYou can provide an existing mapping instead of the nested source identifier:\n\n```ts\nconst itemMapping = createMap(mapper, Item, CartItemDto);\n\ncreateMap(\n  mapper,\n  CartItem,\n  CartItemDto,\n  forSelf(itemMapping, (source) => source.item),\n);\n```\n"
+}

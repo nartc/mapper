@@ -1,0 +1,11 @@
+{
+  "contentType": "changelog",
+  "json": "https://automapperts.netlify.app/api/docs/pages/changelog/v9-0-0.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/changelog/v9-0-0.md",
+  "route": "/changelog/v9-0-0",
+  "title": "AutoMapper 9",
+  "url": "https://automapperts.netlify.app/changelog/v9-0-0",
+  "markdown": "---\ntitle: AutoMapper 9\ntype: changelog\ndate: 2026-07-15\nchangelog:\n  version: 9.0.0\n  date: 2026-07-15\n  category: Major release\n---\n\nAutoMapper 9 moves the package family to a modern ESM and Node.js baseline, adds genuine asynchronous mapping, and introduces stronger runtime contracts.\n\n## Highlights\n\n- Async map and mutation APIs now await promise-returning member resolvers and lifecycle callbacks.\n- NestJS `MapInterceptor` and `MapPipe` await asynchronous object and array mappings.\n- `beforeMapArray()` and `afterMapArray()` configure collection-wide lifecycle work.\n- `AutoMapperError`, `MappingNotFoundError`, and `MapMemberError` make mapper failures distinguishable and inspectable.\n- `AutoMapperLogger` supports additional log levels, repeatable configuration, restoration, and reset.\n- Class identifiers accept abstract classes and classes with non-public constructors.\n- Mapping plans are compiled when mappings are created, reducing repeated per-object work.\n\n## Compatibility\n\n- Node.js 20 or later is required.\n- Packages are ESM-only.\n- NestJS 10 and 11 are supported.\n- MikroORM 6 is supported.\n- Sequelize 6 remains supported.\n- `reflect-metadata` 0.1.14 and 0.2 releases are accepted.\n\nRead [Migrating to AutoMapper 9](/getting-started/migrate-v9) for code examples and the upgrade checklist.\n"
+}

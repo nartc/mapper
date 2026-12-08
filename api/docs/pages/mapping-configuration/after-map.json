@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/after-map.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/after-map.md",
+  "route": "/mapping-configuration/after-map",
+  "title": "afterMap",
+  "url": "https://automapperts.netlify.app/mapping-configuration/after-map",
+  "description": "Run synchronous or asynchronous work after members or an entire array have been mapped.",
+  "markdown": "---\ntitle: afterMap\ndescription: Run synchronous or asynchronous work after members or an entire array have been mapped.\n---\n\n`afterMap()` runs after destination members have been assigned:\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  afterMap((source, destination) => {\n    destination.label = `${destination.fullName} (${source.id})`;\n  }),\n);\n```\n\nAn invocation-specific callback overrides the mapping callback:\n\n```ts\nmapper.map(user, User, UserDto, {\n  afterMap: (source, destination) => audit(source, destination),\n});\n```\n\n## Async callback\n\nIn v9, `mapAsync()` waits for asynchronous members before `afterMap()` runs, then waits for the callback itself:\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  forMember(\n    (destination) => destination.fullName,\n    mapFrom(async (source) => loadDisplayName(source.id)),\n  ),\n  afterMap(async (_, destination) => {\n    destination.permissions = await loadPermissions(destination.id);\n  }),\n);\n\nconst dto = await mapper.mapAsync(user, User, UserDto);\n```\n\n## Whole-array callback\n\n`afterMapArray()` runs once after all array elements have been mapped:\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  afterMapArray((_, destinations) => {\n    destinations.sort((a, b) => a.fullName.localeCompare(b.fullName));\n  }),\n);\n```\n\nUse `mapArrayAsync()` if the array callback returns a promise.\n"
+}

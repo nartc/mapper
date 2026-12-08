@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/index.json",
+  "lastModified": "2026-12-07T07:31:47-05:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/index.md",
+  "route": "/",
+  "title": "AutoMapper TypeScript",
+  "url": "https://automapperts.netlify.app/",
+  "description": "Map TypeScript objects by convention, then configure only the differences.",
+  "markdown": "---\ntitle: AutoMapper TypeScript\ndescription: Map TypeScript objects by convention, then configure only the differences.\n---\n\nAutoMapper TypeScript is an object-to-object mapper. It handles matching properties, nested models, and flattening so your mapping code stays focused on real transformations.\n\n**[Get started](/getting-started/overview)**\n\nChoose a mapping strategy, install the packages, and create your first mapper.\n\n**[Follow the tutorial](/tutorial/preface)**\n\nBuild a class-based mapping from source model to DTO.\n\n**[Configure mappings](/mapping-configuration/overview)**\n\nCustomize members, callbacks, constructors, conventions, and converters.\n\n**[Browse the API](/api)**\n\nRead generated signatures for every public package export.\n\n:::info\n[AutoMapper 10](/changelog/v10-0-0) adds NestJS 12 support and requires Node.js 22 or later. The packages remain ESM-only. If you are upgrading from v8 or earlier, read [Migrating to AutoMapper 9](/getting-started/migrate-v9) first.\n:::\n\n## Packages\n\n| Package | Purpose |\n| --- | --- |\n| `@automapper/core` | Mapper, mapping configuration, conventions, and member functions |\n| `@automapper/classes` | Decorator metadata for classes |\n| `@automapper/pojos` | Explicit metadata for interfaces and plain objects |\n| `@automapper/mikro` | Classes strategy adapted for MikroORM 6 |\n| `@automapper/sequelize` | Classes strategy adapted for Sequelize 6 |\n| `@automapper/nestjs` | NestJS 10, 11, and 12 integration |\n"
+}

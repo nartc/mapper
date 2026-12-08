@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/ignore.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/ignore.md",
+  "route": "/mapping-configuration/for-member/ignore",
+  "title": "ignore",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/ignore",
+  "description": "Mark a destination member as intentionally unmapped.",
+  "markdown": "---\ntitle: ignore\ndescription: Mark a destination member as intentionally unmapped.\n---\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  forMember((destination) => destination.internalNote, ignore()),\n);\n```\n\nThe destination value remains `undefined`, but the member counts as configured and is excluded from unmapped-property diagnostics.\n"
+}

@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/map-with.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/map-with.md",
+  "route": "/mapping-configuration/for-member/map-with",
+  "title": "mapWith",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/map-with",
+  "description": "Explicitly select and map a nested source value with registered model identifiers.",
+  "markdown": "---\ntitle: mapWith\ndescription: Explicitly select and map a nested source value with registered model identifiers.\n---\n\nUse `mapWith()` when nested metadata cannot identify the mapping automatically or the source and destination member names differ.\n\n```ts\nforMember(\n  (destination) => destination.profile,\n  mapWith(ProfileDto, Profile, (source) => source.originalProfile),\n);\n```\n\nIts arguments are:\n\n1. the nested destination identifier;\n2. the nested source identifier;\n3. a selector for the nested source value.\n\nThe corresponding `Profile` to `ProfileDto` mapping must already be registered.\n"
+}

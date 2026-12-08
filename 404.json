@@ -1,0 +1,38 @@
+{
+  "code": "PAGE_NOT_FOUND",
+  "detail": "We couldn't find the page you're looking for.",
+  "resolution": "Where to look next: https://automapperts.netlify.app/, https://automapperts.netlify.app/, https://automapperts.netlify.app/api, https://automapperts.netlify.app/changelog/v10-0-0, https://automapperts.netlify.app/sitemap.xml, https://automapperts.netlify.app/llms.txt, https://automapperts.netlify.app/openapi.json",
+  "status": 404,
+  "title": "Page not found",
+  "type": "about:blank",
+  "links": [
+    {
+      "href": "https://automapperts.netlify.app/",
+      "label": "Back to home"
+    },
+    {
+      "href": "https://automapperts.netlify.app/",
+      "label": "Docs"
+    },
+    {
+      "href": "https://automapperts.netlify.app/api",
+      "label": "API"
+    },
+    {
+      "href": "https://automapperts.netlify.app/changelog/v10-0-0",
+      "label": "Changelog"
+    },
+    {
+      "href": "https://automapperts.netlify.app/sitemap.xml",
+      "label": "Sitemap"
+    },
+    {
+      "href": "https://automapperts.netlify.app/llms.txt",
+      "label": "Docs index for AI agents (llms.txt)"
+    },
+    {
+      "href": "https://automapperts.netlify.app/openapi.json",
+      "label": "JSON API description (openapi.json)"
+    }
+  ]
+}

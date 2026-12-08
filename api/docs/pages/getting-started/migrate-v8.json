@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/getting-started/migrate-v8.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/getting-started/migrate-v8.md",
+  "route": "/getting-started/migrate-v8",
+  "title": "Migrating to AutoMapper 8",
+  "url": "https://automapperts.netlify.app/getting-started/migrate-v8",
+  "description": "A concise reference for the functional API introduced in AutoMapper TypeScript 8.",
+  "markdown": "---\ntitle: Migrating to AutoMapper 8\ndescription: A concise reference for the functional API introduced in AutoMapper TypeScript 8.\nsidebar:\n  badge: Historical\n---\n\nVersion 8 replaced the fluent API with standalone mapping-configuration functions and renamed mapping plugins to strategies. If you are upgrading from v7 or earlier, make these changes before applying the [v9 migration](/getting-started/migrate-v9).\n\n## Mapper and strategy\n\n```ts\n// v7\nconst mapper = createMapper({\n  name: 'default',\n  pluginInitializer: classes,\n});\n\n// v8+\nconst mapper = createMapper({\n  strategyInitializer: classes(),\n});\n```\n\nAll official strategy initializers are invoked: `classes()`, `pojos()`, `mikro()`, and `sequelize()`.\n\n## Mapping declarations\n\n`createMap()` and configuration methods became standalone functions:\n\n```ts\n// v7\nmapper\n  .createMap(User, UserDto)\n  .forMember((destination) => destination.name, mapFrom((source) => source.fullName));\n\n// v8+\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  forMember(\n    (destination) => destination.name,\n    mapFrom((source) => source.fullName),\n  ),\n);\n```\n\nThe model identifier order is source then destination:\n\n```ts\nmapper.map(user, User, UserDto);\n```\n\n## Profiles and mutation\n\nUse standalone `addProfile()` and the dedicated mutation methods:\n\n```ts\naddProfile(mapper, userProfile);\n\nmapper.mutate(user, existingDto, User, UserDto);\nmapper.mutateArray(users, existingDtos, User, UserDto);\n```\n\n## Metadata changes\n\n- `@AutoMap({ typeFn: () => User })` became `@AutoMap(() => User)`.\n- Arrays must identify their element type with `@AutoMap(() => [User])`.\n- POJO metadata is registered through `PojosMetadataMap.create()`.\n- `PojosMetadataMap.reset()` clears registered POJO metadata for tests.\n\nSee the current [classes strategy](/strategies/classes) and [POJOs strategy](/strategies/pojos) guides for supported syntax.\n"
+}

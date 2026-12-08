@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/auto-map.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/auto-map.md",
+  "route": "/mapping-configuration/auto-map",
+  "title": "autoMap",
+  "url": "https://automapperts.netlify.app/mapping-configuration/auto-map",
+  "description": "Explicitly map same-name class properties when decorator metadata is unavailable or undesirable.",
+  "markdown": "---\ntitle: autoMap\ndescription: Explicitly map same-name class properties when decorator metadata is unavailable or undesirable.\n---\n\n`autoMap()` adds a same-name property to a classes mapping without requiring `@AutoMap()` on the source and destination.\n\n```ts\nclass User {\n  constructor(\n    public readonly firstName: string,\n    public readonly lastName: string,\n    public readonly birthday: Date,\n  ) {}\n}\n\nclass UserDto {\n  firstName!: string;\n  lastName!: string;\n  birthday!: string;\n  fullName!: string;\n}\n\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  autoMap('firstName'),\n  autoMap('lastName'),\n  forMember(\n    (destination) => destination.birthday,\n    mapFrom((source) => source.birthday.toDateString()),\n  ),\n  forMember(\n    (destination) => destination.fullName,\n    mapFrom((source) => `${source.firstName} ${source.lastName}`),\n  ),\n);\n```\n\nUse strategy metadata for model-wide discovery. `autoMap()` is best for a small number of decoratorless members.\n"
+}

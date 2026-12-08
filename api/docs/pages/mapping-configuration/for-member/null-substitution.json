@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/null-substitution.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/null-substitution.md",
+  "route": "/mapping-configuration/for-member/null-substitution",
+  "title": "nullSubstitution",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/null-substitution",
+  "description": "Replace a strictly null source member with a fixed destination value.",
+  "markdown": "---\ntitle: nullSubstitution\ndescription: Replace a strictly null source member with a fixed destination value.\n---\n\n```ts\nforMember(\n  (destination) => destination.fullName,\n  nullSubstitution('Unknown user'),\n);\n```\n\nOnly `null` is substituted. An `undefined` value is unchanged; use `undefinedSubstitution()` for that case. Object substitutions are assigned as provided without nested mapping.\n"
+}

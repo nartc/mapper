@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/map-defer.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/map-defer.md",
+  "route": "/mapping-configuration/for-member/map-defer",
+  "title": "mapDefer",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/map-defer",
+  "description": "Choose a member-mapping function at runtime from the current source object.",
+  "markdown": "---\ntitle: mapDefer\ndescription: Choose a member-mapping function at runtime from the current source object.\n---\n\n`mapDefer()` returns another member function after inspecting the source:\n\n```ts\nforMember(\n  (destination) => destination.profile,\n  mapDefer((source) => {\n    if (source.profile.type === 'business') {\n      return mapWith(ProfileDto, BusinessProfile, (value) => value.profile);\n    }\n\n    return mapWith(ProfileDto, Profile, (value) => value.profile);\n  }),\n);\n```\n\nRegister every nested mapping that the deferred branch can select. Prefer `condition()` or a direct `mapFrom()` when only the value changes and the mapping strategy does not.\n"
+}

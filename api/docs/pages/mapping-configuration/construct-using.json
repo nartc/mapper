@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/construct-using.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/construct-using.md",
+  "route": "/mapping-configuration/construct-using",
+  "title": "constructUsing",
+  "url": "https://automapperts.netlify.app/mapping-configuration/construct-using",
+  "description": "Override destination construction for one mapping.",
+  "markdown": "---\ntitle: constructUsing\ndescription: Override destination construction for one mapping.\n---\n\nEvery strategy provides a default destination constructor. Use `constructUsing()` when one mapping needs a factory, dependency, or non-default constructor.\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  constructUsing((source, destinationIdentifier) => {\n    return new UserDto(source.id);\n  }),\n);\n```\n\nThe callback receives the source object and destination identifier. It must return the destination instance that AutoMapper will populate.\n\nFor a one-off invocation, `MapOptions.destinationConstructor` can override destination construction without changing the registered mapping.\n"
+}

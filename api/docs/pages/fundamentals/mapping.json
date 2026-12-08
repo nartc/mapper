@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/fundamentals/mapping.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/fundamentals/mapping.md",
+  "route": "/fundamentals/mapping",
+  "title": "Mappings and transformations",
+  "url": "https://automapperts.netlify.app/fundamentals/mapping",
+  "description": "Learn how mappings relate source and destination identifiers and how destination members are transformed.",
+  "markdown": "---\ntitle: Mappings and transformations\ndescription: Learn how mappings relate source and destination identifiers and how destination members are transformed.\nsidebar:\n  label: Mapping\n---\n\nA `Mapping` is a unidirectional contract between source and destination identifiers. Create each direction explicitly:\n\n```ts\ncreateMap(mapper, User, UserDto);\ncreateMap(mapper, UserDto, User);\n```\n\nEach source/destination pair is unique within a mapper. You can also create a [self mapping](/misc/self-mapping) by using one identifier.\n\n## Destination-member transformations\n\nMapping configuration defines how each destination path receives its value. Public member functions include:\n\n| Function | Purpose |\n| --- | --- |\n| `ignore()` | Leave a destination member unmapped |\n| `mapFrom()` | Select or resolve a value from the source |\n| `condition()` | Map only when a predicate succeeds |\n| `fromValue()` | Assign a fixed value |\n| `mapWith()` | Map a nested value with explicit model identifiers |\n| `convertUsing()` | Convert a selected source value with a reusable converter |\n| `nullSubstitution()` | Replace a `null` source value |\n| `undefinedSubstitution()` | Replace an `undefined` source value |\n| `mapWithArguments()` | Resolve a member using invocation-time arguments |\n| `mapDefer()` | Choose a member function at mapping time |\n\n`forMember()` associates one of these functions with a selected destination path:\n\n```ts\nforMember(\n  (destination) => destination.displayName,\n  mapFrom((source) => `${source.firstName} ${source.lastName}`),\n);\n```\n\nUse [mapping profiles](/fundamentals/mapping-profiles) to organize related mapping declarations and share configuration across them.\n"
+}

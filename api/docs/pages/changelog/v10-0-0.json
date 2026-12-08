@@ -1,0 +1,12 @@
+{
+  "contentType": "changelog",
+  "json": "https://automapperts.netlify.app/api/docs/pages/changelog/v10-0-0.json",
+  "lastModified": "2026-12-07T07:31:47-05:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/changelog/v10-0-0.md",
+  "route": "/changelog/v10-0-0",
+  "title": "AutoMapper 10",
+  "url": "https://automapperts.netlify.app/changelog/v10-0-0",
+  "description": "NestJS 12 support and a Node.js 22 minimum for every AutoMapper package.",
+  "markdown": "---\ntitle: AutoMapper 10\ndescription: NestJS 12 support and a Node.js 22 minimum for every AutoMapper package.\ntype: changelog\ndate: 2026-12-07\nchangelog:\n  version: 10.0.0\n  date: 2026-12-07\n  category: Major release\n---\n\nAutoMapper 10 adds NestJS 12 support. It is a major release because **every `@automapper/*` package now requires Node.js 22 or later**, even if you do not use NestJS.\n\n## NestJS 12 support\n\n`@automapper/nestjs` accepts NestJS 10, 11, and 12. You can upgrade AutoMapper without upgrading NestJS. The [NestJS integration guide](/nestjs) covers the same module setup, dependency injection, interceptors, and pipes for all three versions.\n\n## Upgrade from AutoMapper 9\n\n1. Upgrade Node.js to 22 or later in development, CI, and production before upgrading AutoMapper. AutoMapper CI runs on Node.js 22 and 24.\n2. Upgrade the `@automapper/*` packages you use together to 10.0.0. The strategies and NestJS adapter declare peers on the matching AutoMapper version.\n3. Run your tests on the new runtime. The packages remain ESM-only, as in v9.\n\nIf you must stay on Node.js 20, pin your AutoMapper packages to `9.0.2`. That version supports NestJS 10 and 11, but not 12.\n\nSee the [installation guide](/getting-started/installation) and the [10.0.0 release notes](https://github.com/nartc/mapper/releases/tag/v10.0.0).\n"
+}

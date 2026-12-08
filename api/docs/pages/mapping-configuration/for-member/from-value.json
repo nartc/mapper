@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/from-value.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/from-value.md",
+  "route": "/mapping-configuration/for-member/from-value",
+  "title": "fromValue",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/from-value",
+  "description": "Assign a fixed value to one destination member.",
+  "markdown": "---\ntitle: fromValue\ndescription: Assign a fixed value to one destination member.\n---\n\n```ts\nforMember(\n  (destination) => destination.status,\n  fromValue('active'),\n);\n```\n\nObjects are assigned as provided; `fromValue()` does not run them through a nested mapping.\n"
+}

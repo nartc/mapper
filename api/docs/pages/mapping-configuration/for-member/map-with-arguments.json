@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/for-member/map-with-arguments.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/for-member/map-with-arguments.md",
+  "route": "/mapping-configuration/for-member/map-with-arguments",
+  "title": "mapWithArguments",
+  "url": "https://automapperts.netlify.app/mapping-configuration/for-member/map-with-arguments",
+  "description": "Resolve a destination member with source data and arguments supplied for one map invocation.",
+  "markdown": "---\ntitle: mapWithArguments\ndescription: Resolve a destination member with source data and arguments supplied for one map invocation.\n---\n\nDefine the member resolver:\n\n```ts\nforMember(\n  (destination) => destination.tax,\n  mapWithArguments((source, extraArguments) => {\n    const percentage = extraArguments.percentage as number;\n    return source.price * percentage;\n  }),\n);\n```\n\nSupply arguments through `MapOptions.extraArgs`:\n\n```ts\nconst dto = mapper.map(item, Item, ItemDto, {\n  extraArgs: () => ({ percentage: 0.5 }),\n});\n```\n\nThe resolver may also be an object implementing `Resolver<TSource, TExtraArguments, TReturnValue>`.\n\nIn v9, selectors and resolvers may return promises when you call `mapAsync()` or `mapArrayAsync()`:\n\n```ts\nconst dto = await mapper.mapAsync(item, Item, ItemDto, {\n  extraArgs: () => ({ region: 'us-east' }),\n});\n```\n"
+}

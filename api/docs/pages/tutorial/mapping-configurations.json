@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/tutorial/mapping-configurations.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/tutorial/mapping-configurations.md",
+  "route": "/tutorial/mapping-configurations",
+  "title": "Configure the differences",
+  "url": "https://automapperts.netlify.app/tutorial/mapping-configurations",
+  "description": "Compute a member, convert a type, and enable convention-based flattening.",
+  "markdown": "---\ntitle: Configure the differences\ndescription: Compute a member, convert a type, and enable convention-based flattening.\nsidebar:\n  label: Mapping configurations\n---\n\n## Compute `fullName`\n\nUse `forMember()` to target one destination member and `mapFrom()` to select or compute its value.\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  forMember(\n    (destination) => destination.fullName,\n    mapFrom((source) => `${source.firstName} ${source.lastName}`),\n  ),\n);\n```\n\n## Convert `birthday`\n\nA type converter applies to every matching source and destination member pair in that mapping.\n\n```ts\ncreateMap(\n  mapper,\n  Bio,\n  BioDto,\n  typeConverter(Date, String, (date) => date.toDateString()),\n);\n```\n\nUse `forMember()` instead when only one destination member should use the conversion.\n\n## Flatten `job`\n\nAuto-flattening splits destination names according to a configured naming convention. With camel case enabled, `jobTitle` can match `job.title` and `jobSalary` can match `job.salary`.\n\n```ts\ncreateMap(\n  mapper,\n  Bio,\n  BioDto,\n  typeConverter(Date, String, (date) => date.toDateString()),\n  namingConventions(new CamelCaseNamingConvention()),\n);\n```\n\nThe completed mapping returns a DTO with copied, computed, converted, nested, and flattened members while keeping the source and destination classes independent.\n\n## Async values\n\nIn v9, `mapFrom()` may return a promise when you call `mapAsync()`:\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  forMember(\n    (destination) => destination.fullName,\n    mapFrom(async (source) => loadDisplayName(source.username)),\n  ),\n);\n\nconst dto = await mapper.mapAsync(user, User, UserDto);\n```\n\nDo not call synchronous `map()` for a mapping with asynchronous member resolvers.\n"
+}

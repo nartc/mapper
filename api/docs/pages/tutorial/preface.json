@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/tutorial/preface.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/tutorial/preface.md",
+  "route": "/tutorial/preface",
+  "title": "Tutorial: map a user to a DTO",
+  "url": "https://automapperts.netlify.app/tutorial/preface",
+  "description": "See the repetitive transformation code AutoMapper replaces in a class-based application.",
+  "markdown": "---\ntitle: \"Tutorial: map a user to a DTO\"\ndescription: See the repetitive transformation code AutoMapper replaces in a class-based application.\nsidebar:\n  label: Preface\n---\n\nThis tutorial maps a database-facing `User` model to a public `UserDto`. It uses `@automapper/classes`, but the same mapping concepts apply to other strategies.\n\n**user.ts**\n\n```ts\nexport class User {\n  firstName!: string;\n  lastName!: string;\n  username!: string;\n  password!: string;\n  bio!: Bio;\n}\n\nexport class Bio {\n  job!: Job;\n  birthday!: Date;\n  avatarUrl!: string;\n}\n\nexport class Job {\n  title!: string;\n  salary!: number;\n}\n```\n\n**user.dto.ts**\n\n```ts\nexport class UserDto {\n  firstName!: string;\n  lastName!: string;\n  fullName!: string;\n  username!: string;\n  bio!: BioDto;\n}\n\nexport class BioDto {\n  jobTitle!: string;\n  jobSalary!: number;\n  birthday!: string;\n  avatarUrl!: string;\n}\n```\n\nWithout a mapping layer, constructors, factories, or services must repeatedly copy matching values, flatten `bio.job`, format the birthday, and compute `fullName`. That couples the destination model to its source and spreads transformation rules through the application.\n\nThe next steps move those rules into a mapper:\n\n1. [Create a mapper](/tutorial/create-mapper) and describe model metadata.\n2. [Create mappings](/tutorial/create-mapping) between model identifiers.\n3. [Configure the differences](/tutorial/mapping-configurations).\n4. [Group mappings in profiles](/tutorial/mapping-profile).\n"
+}

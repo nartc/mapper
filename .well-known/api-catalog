@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://automapperts.netlify.app/api/docs",
+      "service-desc": [
+        {
+          "href": "https://automapperts.netlify.app/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://automapperts.netlify.app/",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

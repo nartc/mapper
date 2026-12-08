@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "markdown": {
+      "pattern": "https://automapperts.netlify.app/{route}.md"
+    },
+    "api": {
+      "openapi": "https://automapperts.netlify.app/openapi.json",
+      "pages": "https://automapperts.netlify.app/api/docs/pages.json"
+    },
+    "llmsFullTxt": "https://automapperts.netlify.app/llms-full.txt",
+    "llmsTxt": "https://automapperts.netlify.app/llms.txt",
+    "aiCatalog": "https://automapperts.netlify.app/.well-known/ai-catalog.json",
+    "apiCatalog": "https://automapperts.netlify.app/.well-known/api-catalog",
+    "sitemap": "https://automapperts.netlify.app/sitemap.xml",
+    "feeds": [
+      "https://automapperts.netlify.app/changelog/rss.xml"
+    ]
+  },
+  "description": "Convention-based object mapping for TypeScript, with strategies for classes, POJOs, ORMs, and NestJS.",
+  "generator": "blume@1.7.3",
+  "name": "AutoMapper TypeScript",
+  "site": "https://automapperts.netlify.app",
+  "contentUsage": {
+    "search": true,
+    "ai-input": true,
+    "ai-train": true
+  },
+  "repository": "https://github.com/nartc/mapper"
+}

@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/fundamentals/mapping-profiles.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/fundamentals/mapping-profiles.md",
+  "route": "/fundamentals/mapping-profiles",
+  "title": "Mapping profiles",
+  "url": "https://automapperts.netlify.app/fundamentals/mapping-profiles",
+  "description": "Organize related mapping declarations and share configuration across them.",
+  "markdown": "---\ntitle: Mapping profiles\ndescription: Organize related mapping declarations and share configuration across them.\n---\n\nA `MappingProfile` groups mappings that belong to the same feature or domain. It is a function that receives a mapper and registers mappings with `createMap()`.\n\n```ts\nconst userProfile: MappingProfile = (mapper) => {\n  createMap(mapper, Address, AddressDto);\n  createMap(mapper, User, UserDto);\n  createMap(mapper, User, UserSummaryDto);\n};\n```\n\nRegister the profile once during application startup:\n\n```ts\naddProfile(mapper, userProfile);\n```\n\n## Shared configuration\n\nAdditional `addProfile()` arguments apply to every mapping created inside that profile:\n\n```ts\naddProfile(\n  mapper,\n  userProfile,\n  namingConventions(new CamelCaseNamingConvention()),\n  extend(BaseEntity, BaseDto),\n);\n```\n\nKeep profiles focused. Separate unrelated domains, and register profiles in dependency order when one profile relies on a nested mapping from another.\n\nNestJS applications can express profiles as injectable classes by extending [`AutomapperProfile`](/nestjs#profiles).\n"
+}

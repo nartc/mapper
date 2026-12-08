@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/naming-conventions.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/naming-conventions.md",
+  "route": "/mapping-configuration/naming-conventions",
+  "title": "namingConventions",
+  "url": "https://automapperts.netlify.app/mapping-configuration/naming-conventions",
+  "description": "Override source and destination naming conventions for one mapping.",
+  "markdown": "---\ntitle: namingConventions\ndescription: Override source and destination naming conventions for one mapping.\n---\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  namingConventions(new CamelCaseNamingConvention()),\n);\n```\n\nUse separate conventions when the source and destination differ:\n\n```ts\ncreateMap(\n  mapper,\n  ProductRow,\n  ProductDto,\n  namingConventions({\n    source: new SnakeCaseNamingConvention(),\n    destination: new CamelCaseNamingConvention(),\n  }),\n);\n```\n\nMapping-level configuration overrides the convention supplied to `createMapper()` or `addProfile()`. See [Naming conventions](/fundamentals/naming-convention) for mapper- and profile-level examples.\n"
+}

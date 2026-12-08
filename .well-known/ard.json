@@ -1,0 +1,33 @@
+{
+  "entries": [
+    {
+      "displayName": "AutoMapper TypeScript docs API",
+      "identifier": "urn:air:automapperts.netlify.app:api:docs",
+      "representativeQueries": [
+        "fetch a AutoMapper TypeScript docs page as JSON",
+        "list the pages in the AutoMapper TypeScript docs",
+        "get the AutoMapper TypeScript docs navigation tree"
+      ],
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://automapperts.netlify.app/openapi.json",
+      "description": "REST API over the AutoMapper TypeScript documentation: the page index, each page as JSON or Markdown, and the navigation tree, described by this OpenAPI document."
+    },
+    {
+      "displayName": "AutoMapper TypeScript llms.txt",
+      "identifier": "urn:air:automapperts.netlify.app:docs:llms-txt",
+      "representativeQueries": [
+        "what is AutoMapper TypeScript",
+        "overview of the AutoMapper TypeScript documentation"
+      ],
+      "type": "text/plain",
+      "url": "https://automapperts.netlify.app/llms.txt",
+      "description": "llms.txt index of the AutoMapper TypeScript documentation: every page with a one-line summary, plus the agent-facing resources on this site."
+    }
+  ],
+  "host": {
+    "displayName": "AutoMapper TypeScript",
+    "documentationUrl": "https://automapperts.netlify.app/",
+    "identifier": "did:web:automapperts.netlify.app"
+  },
+  "specVersion": "1.0"
+}

@@ -1,0 +1,12 @@
+{
+  "contentType": "doc",
+  "json": "https://automapperts.netlify.app/api/docs/pages/mapping-configuration/before-map.json",
+  "lastModified": "2026-07-16T09:50:29-04:00",
+  "locale": "",
+  "markdownUrl": "https://automapperts.netlify.app/mapping-configuration/before-map.md",
+  "route": "/mapping-configuration/before-map",
+  "title": "beforeMap",
+  "url": "https://automapperts.netlify.app/mapping-configuration/before-map",
+  "description": "Run synchronous or asynchronous work before object or array mapping begins.",
+  "markdown": "---\ntitle: beforeMap\ndescription: Run synchronous or asynchronous work before object or array mapping begins.\n---\n\nConfigure a callback on the mapping:\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  beforeMap((source, destination) => {\n    normalizeUser(source);\n  }),\n);\n```\n\nOr provide an invocation-specific callback through `MapOptions`:\n\n```ts\nmapper.map(user, User, UserDto, {\n  beforeMap: (source, destination) => normalizeUser(source),\n});\n```\n\nThe invocation callback takes precedence over mapping configuration.\n\n## Async callback\n\nCallbacks may return promises when the async map API is used:\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  beforeMap(async (source) => hydrateUser(source)),\n);\n\nconst dto = await mapper.mapAsync(user, User, UserDto);\n```\n\n## Whole-array callback\n\n`beforeMapArray()` runs once before array elements are mapped:\n\n```ts\ncreateMap(\n  mapper,\n  User,\n  UserDto,\n  beforeMapArray(async (users) => preloadUsers(users)),\n);\n\nconst dtos = await mapper.mapArrayAsync(users, User, UserDto);\n```\n\nAn invocation-level `beforeMap` passed to `mapArray()` or `mapArrayAsync()` also receives the source and destination arrays and overrides `beforeMapArray()`.\n"
+}

@@ -25,14 +25,14 @@ jobs:
             NX_CI_EXECUTION_ENV: 'node ${{ matrix.node }}'
             MISE_NODE_VERSION: ${{ matrix.node }}
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
               with:
                   fetch-depth: 0
                   filter: tree:0
-            - uses: jdx/mise-action@v4
+            - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
               with:
                   cache_key: 'mise-node-${{ matrix.node }}-{{file_hash}}'
-            - run: pnpm install --frozen-lockfile
+            - run: pnpm install --frozen-lockfile --ignore-scripts
             - name: Start Nx Agents
               run: >-
                   pnpm nx start-ci-run
@@ -48,26 +48,25 @@ jobs:
         env:
             NX_CI_EXECUTION_ENV: 'publint + attw'
         steps:
-            - uses: actions/checkout@v4
-            - uses: jdx/mise-action@v4
-            - run: pnpm install --frozen-lockfile
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+            - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+            - run: pnpm install --frozen-lockfile --ignore-scripts
             - run: pnpm run package
             - run: pnpm nx record -- pnpm run check:packages
 
-    # The main verify job runs against nestjs 11 (the installed version). This job
-    # certifies the lower bound of @automapper/nestjs's `^10 || ^11` peer range by
-    # downgrading the @nestjs runtime to v10 and running the DI integration specs.
+    # The main verify job runs against NestJS 12. Test the adapter's lower
+    # supported major separately with the NestJS 10 DI integration specs.
     nestjs-compat:
         name: nestjs 10 compat
         runs-on: ubuntu-latest
         env:
             NX_CI_EXECUTION_ENV: 'nestjs-compat'
         steps:
-            - uses: actions/checkout@v4
-            - uses: jdx/mise-action@v4
-            - run: pnpm install --frozen-lockfile
+            - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+            - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
+            - run: pnpm install --frozen-lockfile --ignore-scripts
             # downgrade only the @nestjs runtime; rxjs/reflect-metadata span both majors
-            - run: pnpm --config.prefer-workspace-packages=true add -w @nestjs/common@^10 @nestjs/core@^10 @nestjs/testing@^10 @nestjs/platform-express@^10
+            - run: pnpm --config.prefer-workspace-packages=true add -w --ignore-scripts @nestjs/common@^10 @nestjs/core@^10 @nestjs/testing@^10 @nestjs/platform-express@^10
             - name: Start Nx Agents
               run: >-
                   pnpm nx start-ci-run
